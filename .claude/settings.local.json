@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir /s /b \"C:\\\\Users\\\\krish\\\\OneDrive\\\\Desktop\\\\VAANI\")",
+      "Bash(findstr:*)",
+      "Bash(mkdir:*)",
+      "Bash(npx tauri icon --help:*)",
+      "Bash(npx tauri icon:*)",
+      "Bash(cargo build:*)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(dir /s /b \"C:\\\\Users\\\\krish\")",
+      "Bash(pip --version:*)",
+      "Bash(pip install:*)",
+      "Bash(git clone:*)",
+      "Bash(dir:*)",
+      "WebFetch(domain:ollama.com)",
+      "Bash(npm run build:*)",
+      "Bash(npm install:*)",
+      "Bash(git checkout:*)"
+    ]
+  }
+}

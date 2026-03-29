@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0c10;
+  --bg2: #0f1117;
+  --panel: rgba(255, 255, 255, 0.035);
+  --panel2: rgba(255, 255, 255, 0.022);
+  --border: rgba(255, 255, 255, 0.08);
+  --border2: rgba(255, 255, 255, 0.12);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.62);
+  --muted2: rgba(255, 255, 255, 0.42);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --a: #7c3aed;
+  --b: #06b6d4;
+}
+
+html,
+body {
+  height: 100%;
+  background: radial-gradient(1200px 800px at 30% 10%, rgba(124, 58, 237, 0.14), transparent 55%),
+    radial-gradient(900px 700px at 75% 18%, rgba(6, 182, 212, 0.12), transparent 55%),
+    linear-gradient(180deg, var(--bg2), var(--bg));
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  letter-spacing: -0.01em;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .v2-panel {
+    @apply rounded-2xl border shadow-[0_18px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl;
+    background: linear-gradient(180deg, var(--panel), var(--panel2));
+    border-color: var(--border);
+  }
+
+  .v2-panel-header {
+    @apply flex items-center justify-between px-4 py-3;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .v2-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--muted);
+  }
+
+  .v2-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .v2-button:hover {
+    border-color: var(--border2);
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-0.5px);
+  }
+
+  .v2-button:active {
+    transform: translateY(0);
+  }
+
+  .v2-button-primary {
+    border-color: rgba(124, 58, 237, 0.35);
+    background: linear-gradient(180deg, rgba(124, 58, 237, 0.18), rgba(124, 58, 237, 0.08));
+  }
+
+  .v2-button-primary:hover {
+    border-color: rgba(124, 58, 237, 0.55);
+    background: linear-gradient(180deg, rgba(124, 58, 237, 0.22), rgba(124, 58, 237, 0.1));
+  }
+
+  .v2-input {
+    @apply w-full rounded-xl px-3 py-2 text-sm outline-none;
+    border: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.25);
+    color: var(--text);
+  }
+
+  .v2-input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+  }
+}
+

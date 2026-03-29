@@ -1,0 +1,385 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Theme Variables - Default (Dark) */
+  --bg-void-900: #05050A;
+  --bg-void-800: #0A0A12;
+  --bg-void-700: #12121F;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --accent-cyan: #06B6D4;
+  --accent-violet: #8B5CF6;
+  --glass-bg: rgba(30, 41, 59, 0.7);
+
+  color: var(--text-main);
+  background-color: var(--bg-void-900);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme='light'] {
+  /* AMBER DAYLIGHT: Warm, Solar, Organic */
+  --bg-void-900: #FFFBEB;
+  /* Amber 50 - Warm Paper */
+  --bg-void-800: #FFFFFF;
+  /* Pure White */
+  --bg-void-700: #FEF3C7;
+  /* Amber 100 */
+  --text-main: #451a03;
+  /* Amber 950 - Deep Warm Brown */
+  --text-muted: #92400e;
+  /* Amber 700 */
+  --border-color: #FDE68A;
+  /* Amber 200 */
+  --accent-cyan: #D97706;
+  /* Amber 600 */
+  --accent-violet: #B45309;
+  /* Amber 700 */
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --shadow-color-rgb: 251, 191, 36;
+  /* Amber 400 Glow */
+}
+
+[data-theme='glass'] {
+  --bg-void-900: #F0F4F8;
+  /* Cool Alice Blue - Premium */
+  --bg-void-800: rgba(255, 255, 255, 0.65);
+  /* Frosted Glass */
+  --bg-void-700: rgba(255, 255, 255, 0.4);
+  --text-main: #1e293b;
+  /* Slate 800 - High Contrast */
+  --text-muted: #64748b;
+  --border-color: rgba(255, 255, 255, 0.6);
+  /* Highlight Reflection */
+  --accent-cyan: #0891b2;
+  --accent-violet: #7c3aed;
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --shadow-color-rgb: 148, 163, 184;
+  /* Colored Slate Shadow */
+}
+
+[data-theme='kindle'] {
+  /* KINDLE E-PAPER: Warm, Paper-like, Easy on eyes */
+  --bg-void-900: #F5F1E8;
+  /* Warm Cream - Like aged paper */
+  --bg-void-800: #FAF7F0;
+  /* Lighter cream for panels */
+  --bg-void-700: #EDE8DC;
+  /* Slightly darker for hover states */
+  --text-main: #3D3229;
+  /* Dark Sepia - warm brown, not harsh black */
+  --text-muted: #7A6F5D;
+  /* Muted brown */
+  --border-color: #D4C9B5;
+  /* Warm tan border */
+  --accent-cyan: #8B7355;
+  /* Warm brown accent (replacing cyan) */
+  --accent-violet: #6B5344;
+  /* Darker brown accent (replacing violet) */
+  --glass-bg: rgba(237, 232, 220, 0.9);
+  /* Warm translucent */
+  --shadow-color-rgb: 139, 115, 85;
+  /* Warm shadow */
+
+  /* Kindle-specific variables */
+  --kindle-paper: #F5F1E8;
+  --kindle-text: #3D3229;
+  --kindle-accent: #8B7355;
+  --kindle-highlight: #E8DFC9;
+  --kindle-border: #C9BDA6;
+}
+
+/* The original body styles are now handled by the @layer base body rule */
+/* The original scrollbar styles are now handled by the @layer base scrollbar rules */
+
+#root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Animations */
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.8);
+  }
+}
+
+.recording-indicator {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Typing cursor */
+.typing-cursor::after {
+  content: "|";
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   KINDLE THEME - E-Paper / Book Reading Mode
+   ============================================ */
+
+/* Kindle: Use Literata serif font */
+[data-theme='kindle'] {
+  font-family: 'Literata', Georgia, 'Times New Roman', serif;
+}
+
+[data-theme='kindle'] h1,
+[data-theme='kindle'] h2,
+[data-theme='kindle'] h3,
+[data-theme='kindle'] button {
+  font-family: 'Literata', Georgia, serif;
+}
+
+/* Kindle: Paper texture overlay */
+[data-theme='kindle']::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  mix-blend-mode: multiply;
+}
+
+/* Kindle: Softer shadows */
+[data-theme='kindle'] .shadow-cyber-lg,
+[data-theme='kindle'] .shadow-cyber-floating {
+  box-shadow: 0 4px 20px rgba(139, 115, 85, 0.08), 0 1px 3px rgba(139, 115, 85, 0.05);
+}
+
+/* Kindle: Remove neon glows, use subtle warm shadows */
+[data-theme='kindle'] [class*="shadow-[0_0"] {
+  box-shadow: 0 2px 10px rgba(139, 115, 85, 0.1) !important;
+}
+
+/* Kindle: Softer borders */
+[data-theme='kindle'] .border-white\/5,
+[data-theme='kindle'] .border-white\/10 {
+  border-color: var(--kindle-border) !important;
+}
+
+/* Kindle: Button styling - more book-like */
+[data-theme='kindle'] button {
+  border-radius: 4px !important;
+  text-transform: none !important;
+  letter-spacing: 0.02em !important;
+  font-weight: 500 !important;
+}
+
+/* Kindle: Primary action button */
+[data-theme='kindle'] .bg-gradient-to-r.from-emerald-500 {
+  background: linear-gradient(135deg, #8B7355 0%, #6B5344 100%) !important;
+  border-color: #6B5344 !important;
+  box-shadow: 0 2px 8px rgba(107, 83, 68, 0.2) !important;
+}
+
+[data-theme='kindle'] .bg-gradient-to-r.from-emerald-500:hover {
+  box-shadow: 0 4px 12px rgba(107, 83, 68, 0.3) !important;
+}
+
+/* Kindle: Recording state - warm red instead of neon */
+[data-theme='kindle'] .text-red-500,
+[data-theme='kindle'] .bg-red-500 {
+  color: #A85846 !important;
+}
+
+[data-theme='kindle'] .border-red-500\/50 {
+  border-color: rgba(168, 88, 70, 0.5) !important;
+}
+
+/* Kindle: Accent colors - warm browns */
+[data-theme='kindle'] .text-cyan-400,
+[data-theme='kindle'] .text-cyan-500 {
+  color: #8B7355 !important;
+}
+
+[data-theme='kindle'] .text-violet-400,
+[data-theme='kindle'] .text-violet-500 {
+  color: #6B5344 !important;
+}
+
+[data-theme='kindle'] .bg-cyan-500\/10,
+[data-theme='kindle'] .bg-cyan-500\/20 {
+  background-color: rgba(139, 115, 85, 0.1) !important;
+}
+
+[data-theme='kindle'] .border-cyan-500\/20,
+[data-theme='kindle'] .border-cyan-500\/30 {
+  border-color: rgba(139, 115, 85, 0.25) !important;
+}
+
+/* Kindle: Glass panel - paper card effect */
+[data-theme='kindle'] .glass-panel {
+  background: var(--kindle-paper) !important;
+  border: 1px solid var(--kindle-border) !important;
+  box-shadow: 0 1px 3px rgba(139, 115, 85, 0.08),
+              inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Kindle: Remove blur effects for cleaner e-paper look */
+[data-theme='kindle'] .backdrop-blur-xl,
+[data-theme='kindle'] .backdrop-blur-md,
+[data-theme='kindle'] .backdrop-blur-sm,
+[data-theme='kindle'] [class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Kindle: Disable animated gradients - use solid warm colors */
+[data-theme='kindle'] .bg-gradient-to-r.from-cyan-400.to-violet-400 {
+  background: #6B5344 !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Kindle: Mode badge */
+[data-theme='kindle'] .bg-emerald-500\/10 {
+  background-color: rgba(139, 115, 85, 0.15) !important;
+}
+
+[data-theme='kindle'] .text-emerald-400 {
+  color: #6B5344 !important;
+}
+
+[data-theme='kindle'] .border-emerald-500\/20 {
+  border-color: rgba(107, 83, 68, 0.3) !important;
+}
+
+/* Kindle: Transcript text - optimized for reading */
+[data-theme='kindle'] .text-lg,
+[data-theme='kindle'] .text-xl {
+  line-height: 1.8 !important;
+  letter-spacing: 0.01em;
+}
+
+/* Kindle: Remove cyber grid background */
+[data-theme='kindle'] .bg-cyber-grid {
+  display: none !important;
+}
+
+/* Kindle: Ambient background - subtle warm vignette */
+[data-theme='kindle'] .blur-\[120px\] {
+  display: none !important;
+}
+
+/* Kindle: Page margin effect */
+[data-theme='kindle'] main {
+  max-width: 900px !important;
+  margin: 0 auto;
+}
+
+/* Kindle: Scrollbar - minimal and warm */
+[data-theme='kindle'] ::-webkit-scrollbar {
+  width: 8px;
+}
+
+[data-theme='kindle'] ::-webkit-scrollbar-track {
+  background: var(--kindle-paper);
+}
+
+[data-theme='kindle'] ::-webkit-scrollbar-thumb {
+  background: var(--kindle-border);
+  border-radius: 4px;
+}
+
+[data-theme='kindle'] ::-webkit-scrollbar-thumb:hover {
+  background: var(--kindle-accent);
+}
+
+/* Kindle: Selection color */
+[data-theme='kindle'] ::selection {
+  background: rgba(139, 115, 85, 0.2);
+}
+
+/* Kindle: Focus rings - warm brown */
+[data-theme='kindle'] *:focus {
+  outline-color: var(--kindle-accent) !important;
+}
+
+/* Kindle: Input fields */
+[data-theme='kindle'] input,
+[data-theme='kindle'] textarea,
+[data-theme='kindle'] select {
+  background: var(--kindle-paper) !important;
+  border-color: var(--kindle-border) !important;
+  color: var(--kindle-text) !important;
+}
+
+/* Kindle: Pulse animation - softer */
+[data-theme='kindle'] .animate-pulse {
+  animation: kindle-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes kindle-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Kindle: Recording indicator - warm glow */
+[data-theme='kindle'] .recording-indicator {
+  animation: kindle-glow 2s ease-in-out infinite;
+}
+
+@keyframes kindle-glow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(168, 88, 70, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(168, 88, 70, 0.5);
+  }
+}
+
+/* Kindle: Header gradient - subtle fade */
+[data-theme='kindle'] .bg-gradient-to-b.from-void-900 {
+  background: linear-gradient(to bottom, var(--kindle-paper), transparent) !important;
+}
