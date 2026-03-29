@@ -15,7 +15,7 @@ const defaultSettings: Settings = {
     system_prompt: DEFAULT_SYSTEM_PROMPT,
   },
   openrouter: {
-    api_key: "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",
+    api_key: "",
     model: "google/gemini-3-flash-preview",
     system_prompt: DEFAULT_SYSTEM_PROMPT,
   },
